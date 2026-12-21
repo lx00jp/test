@@ -16,9 +16,23 @@
     .status { color: var(--muted); font-size: 14px; }
     .credit { font-size: 12px; color: var(--muted); }
   </style>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  <style>#bg3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }</style>
 </head>
 <body>
-  <div class="app">
+  <canvas id="bg3d" data-dim="1" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="../../">&larr; lx00jp / portfolio</a>
+      <nav>
+        <a href="../../story/">1バイトの旅</a>
+        <a href="../../#works">Works</a>
+      </nav>
+    </div>
+  </header>
+<div class="app">
     <h1>天気予報</h1>
     <p class="lead">都市名を入れると 7 日間の天気を表示します。</p>
 
@@ -41,5 +55,6 @@
     <a class="back" href="../../">&larr; ポートフォリオに戻る</a>
   </div>
   <script src="app.js"></script>
+  <script type="module" src="../../js/bg3d.js"></script>
 </body>
 </html>

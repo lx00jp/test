@@ -82,7 +82,7 @@ function drawPie(canvas, slices) {
   if (total === 0) {
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = "#e2e2e0";
+    ctx.fillStyle = "#2a3142";
     ctx.fill();
     return;
   }
@@ -103,7 +103,7 @@ function drawPie(canvas, slices) {
   // 中央をくり抜いてドーナツ型にする
   ctx.beginPath();
   ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2);
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = "#0e121c";   // パネルの色と同じにしてくり抜いたように見せる
   ctx.fill();
 }
 

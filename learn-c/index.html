@@ -17,7 +17,7 @@
     }
     pre.code .c { color: #7f8c8d; }
     pre.code .hl { background: #3a3f5a; display: inline-block; width: 100%; }
-    .aha { border-left: 4px solid var(--ok); padding: 8px 14px; background: #eef8f1; border-radius: 0 8px 8px 0; font-size: 14px; }
+    .aha { border-left: 4px solid var(--ok); padding: 8px 14px; background: rgba(76, 209, 138, 0.1); border-radius: 0 8px 8px 0; font-size: 14px; }
     .demo { border: 1px dashed var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; }
     .demo-title { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
     .mono { font-family: Consolas, "Courier New", monospace; }
@@ -47,18 +47,23 @@
     .log { font-family: Consolas, monospace; font-size: 13px; color: var(--muted); min-height: 1.6em; }
     .toc a { margin-right: 16px; font-size: 14px; }
   </style>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  <style>#bg3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }</style>
 </head>
 <body>
+  <canvas id="bg3d" data-dim="1" aria-hidden="true"></canvas>
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="../">lx00jp / portfolio</a>
+      <a class="logo" href="../">&larr; lx00jp / portfolio</a>
       <nav>
-        <a href="#bits">ビット</a>
-        <a href="#pointer">ポインタ</a>
-        <a href="#ring">リングバッファ</a>
+        <a href="../story/">1バイトの旅</a>
+        <a href="../#works">Works</a>
       </nav>
     </div>
   </header>
+
 
   <main class="container">
     <section class="hero" style="padding-bottom:24px">
@@ -189,5 +194,6 @@ bool pop(uint8_t *out) {
     <div class="container">&copy; 2026 lx00jp</div>
   </footer>
   <script src="demo.js"></script>
+  <script type="module" src="../js/bg3d.js"></script>
 </body>
 </html>

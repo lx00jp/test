@@ -16,9 +16,23 @@
     .summary { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px; color: var(--muted); }
     .empty { color: var(--muted); font-size: 14px; padding: 12px 4px; }
   </style>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  <style>#bg3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }</style>
 </head>
 <body>
-  <div class="app">
+  <canvas id="bg3d" data-dim="1" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="../../">&larr; lx00jp / portfolio</a>
+      <nav>
+        <a href="../../story/">1バイトの旅</a>
+        <a href="../../#works">Works</a>
+      </nav>
+    </div>
+  </header>
+<div class="app">
     <h1>タスク管理</h1>
     <p class="lead">追加・完了・削除・絞り込みができます。内容はこのブラウザに保存されます。</p>
 
@@ -46,5 +60,6 @@
     <a class="back" href="../../">&larr; ポートフォリオに戻る</a>
   </div>
   <script src="app.js"></script>
+  <script type="module" src="../../js/bg3d.js"></script>
 </body>
 </html>

@@ -1,15 +1,18 @@
-/* 共通スタイル。フレームワークは使わず、CSS 変数で色をまとめて管理する */
+/* 共通スタイル。「1バイトの旅」と同じ暗い配色と、半透明のカードでそろえる。
+   色はすべて CSS 変数にまとめているので、ここを変えれば全ページが変わる。 */
 :root {
-  --bg: #f7f7f5;
-  --surface: #ffffff;
-  --text: #1d1d1f;
-  --muted: #6b6b70;
-  --border: #e2e2e0;
-  --accent: #2b59c3;
-  --accent-soft: #e8eefb;
-  --danger: #c0392b;
-  --ok: #1e8449;
-  --radius: 10px;
+  --bg: #070a12;
+  --surface: rgba(14, 18, 28, 0.82);
+  --surface-solid: #0e121c;
+  --text: #eef1f7;
+  --muted: #9aa3b5;
+  --border: rgba(255, 255, 255, 0.09);
+  --accent: #ffcf5a;
+  --accent-soft: rgba(255, 207, 90, 0.12);
+  --danger: #ff6b5f;
+  --ok: #4cd18a;
+  --radius: 12px;
+  color-scheme: dark;
   font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
 }
 
@@ -19,32 +22,56 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.7;
+  line-height: 1.8;
+}
+
+/* 3D 背景を使わないページにも、ストーリーと同じ奥行きのある背景をうっすら敷く */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(43, 89, 195, 0.22), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(255, 170, 0, 0.10), transparent 50%),
+    var(--bg);
 }
 
 a { color: var(--accent); }
 
+code {
+  font-family: Consolas, "Courier New", monospace;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.92em;
+  color: var(--accent);
+}
+
 .container {
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* ヘッダー */
+/* ヘッダー（ストーリーと同じ、背景なしで上に固定） */
 .site-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(to bottom, rgba(7, 10, 18, 0.9), rgba(7, 10, 18, 0));
 }
 .site-header .container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 60px;
+  height: 56px;
 }
 .site-header .logo {
   font-weight: 700;
   text-decoration: none;
   color: var(--text);
+  font-size: 14px;
 }
 .site-header nav a {
   margin-left: 20px;
@@ -52,38 +79,49 @@ a { color: var(--accent); }
   color: var(--muted);
   font-size: 14px;
 }
-.site-header nav a:hover { color: var(--accent); }
+.site-header nav a:hover { color: var(--text); }
 
 /* セクション */
 section { padding: 56px 0; }
 section h2 {
   font-size: 22px;
   margin: 0 0 24px;
-  padding-left: 12px;
-  border-left: 4px solid var(--accent);
+  line-height: 1.4;
+}
+.eyebrow {
+  display: block;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
 }
 
 .hero { padding: 80px 0 48px; }
-.hero h1 { font-size: 34px; margin: 0 0 12px; line-height: 1.3; }
-.hero p { color: var(--muted); max-width: 640px; margin: 0; }
+.hero h1 { font-size: clamp(32px, 6vw, 56px); margin: 0 0 12px; line-height: 1.2; }
+.hero p { color: #cfd5e2; max-width: 640px; margin: 0; }
+.hint { color: var(--muted); font-size: 13px; margin-top: 18px; }
 
-/* カード一覧 */
+/* カード（ストーリーの章カードと同じ） */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
 }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s, transform 0.2s;
 }
-.card h3 { margin: 0 0 8px; font-size: 17px; }
-.card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; flex: 1; }
-.card .links a { margin-right: 14px; font-size: 14px; }
+.card:hover { border-color: rgba(255, 207, 90, 0.45); transform: translateY(-2px); }
+.card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.4; }
+.card p { margin: 0 0 12px; color: #cfd5e2; font-size: 14px; flex: 1; }
+.card .links a { margin-right: 16px; font-size: 14px; }
+.card.featured { border-color: rgba(255, 207, 90, 0.5); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tag {
@@ -95,13 +133,21 @@ section h2 {
 }
 
 /* スキル表 */
-.skills { width: 100%; border-collapse: collapse; background: var(--surface); }
+.skills {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
 .skills th, .skills td {
   text-align: left;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border);
   font-size: 14px;
 }
+.skills tr:last-child th, .skills tr:last-child td { border-bottom: none; }
 .skills th { width: 180px; color: var(--muted); font-weight: 500; }
 
 .site-footer {
@@ -113,18 +159,19 @@ section h2 {
 
 /* アプリ画面で使う部品 */
 .app {
-  max-width: 640px;
-  margin: 32px auto;
+  max-width: 680px;
+  margin: 24px auto 48px;
   padding: 0 20px;
 }
-.app h1 { font-size: 24px; margin: 0 0 4px; }
+.app h1 { font-size: 28px; margin: 0 0 4px; line-height: 1.3; }
 .app .lead { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 20px 22px;
   margin-bottom: 20px;
+  backdrop-filter: blur(6px);
 }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
 input, select, button {
@@ -133,26 +180,31 @@ input, select, button {
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text);
 }
+input:focus, select:focus { outline: 2px solid rgba(255, 207, 90, 0.5); outline-offset: 1px; }
+select option { background: var(--surface-solid); }
 input[type="text"], input[type="number"], input[type="date"] { flex: 1; min-width: 120px; }
 button {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: #1a1405;
+  font-weight: 700;
   cursor: pointer;
 }
-button:hover { opacity: 0.9; }
-button.secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
-button.danger { background: transparent; color: var(--danger); border: none; padding: 4px 8px; }
+button:hover { filter: brightness(1.08); }
+button.secondary { background: rgba(255, 255, 255, 0.05); color: var(--text); border-color: var(--border); font-weight: 400; }
+button.secondary:hover { border-color: rgba(255, 207, 90, 0.5); }
+button.danger { background: transparent; color: var(--danger); border: none; padding: 4px 8px; font-weight: 400; }
 button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
 .error { color: var(--danger); font-size: 14px; margin: 8px 0 0; min-height: 1em; }
 .back { font-size: 14px; display: inline-block; margin-top: 8px; }
 
 @media (max-width: 600px) {
-  .hero h1 { font-size: 26px; }
+  .site-header .logo { white-space: nowrap; }
   .site-header nav a { margin-left: 12px; }
-  .skills th { width: 110px; }
+  .site-header nav a:not(:first-child) { display: none; }   /* 狭い画面ではストーリーへのリンクだけ残す */
+  .skills th { width: 100px; }
 }
