@@ -2,3 +2,5 @@ c/**/test_ringbuffer
 c/**/*.exe
 c/**/*.o
 .vscode/
+
+.vercel
