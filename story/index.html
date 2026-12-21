@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1バイトの旅 | lx00jp portfolio</title>
+  <meta name="description" content="キーボードで押した「A」が、マイコンの中を通って LED を光らせるまでを、3D モデルとスクロールで追う物語。">
+  <style>
+    :root { --text: #eef1f7; --muted: #9aa3b5; --accent: #ffcf5a; --panel: rgba(14, 18, 28, 0.78); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #070a12; color: var(--text);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif; line-height: 1.8; }
+
+    /* 3D は画面に固定し、文章だけがその上をスクロールする */
+    #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between;
+      padding: 14px 20px; font-size: 14px; }
+    header a { color: var(--muted); text-decoration: none; }
+    header a:hover { color: var(--text); }
+
+    #progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--accent); width: 0; z-index: 3; }
+
+    main { position: relative; z-index: 1; }
+    .chapter { min-height: 100vh; display: flex; align-items: center; padding: 0 6vw; }
+    .chapter.right { justify-content: flex-end; }
+    .card { max-width: 420px; background: var(--panel); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 22px 24px; backdrop-filter: blur(6px); }
+    .card .no { color: var(--accent); font-size: 13px; letter-spacing: .1em; }
+    .card h2 { margin: 4px 0 10px; font-size: 22px; line-height: 1.4; }
+    .card p { margin: 0 0 10px; color: #cfd5e2; font-size: 15px; }
+    code { font-family: Consolas, "Courier New", monospace; background: rgba(255,255,255,0.08);
+      padding: 1px 6px; border-radius: 4px; font-size: 14px; color: var(--accent); }
+    .intro h1 { font-size: clamp(32px, 6vw, 56px); margin: 0 0 8px; line-height: 1.2; }
+    .intro .card { max-width: 520px; background: transparent; border: none; backdrop-filter: none; padding: 0; }
+    .hint { color: var(--muted); font-size: 13px; margin-top: 18px; }
+    .links a { color: var(--accent); margin-right: 16px; }
+    .credit { font-size: 12px; color: var(--muted); }
+
+    #fallback { display: none; position: fixed; inset: 0; align-items: center; justify-content: center; color: var(--muted); }
+
+    @media (max-width: 700px) {
+      .chapter, .chapter.right { justify-content: center; align-items: flex-end; padding-bottom: 8vh; }
+    }
+  </style>
+  <!-- three.js をビルドなしで読み込む（ES Modules + import map） -->
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="マイコン基板の 3D モデル"></canvas>
+  <div id="progress"></div>
+  <div id="fallback">3D の表示に失敗しました。ブラウザの WebGL が有効か確認してください。</div>
+
+  <header>
+    <a href="../">&larr; lx00jp / portfolio</a>
+    <a href="https://github.com/lx00jp/test/tree/main/story">コード</a>
+  </header>
+
+  <main>
+    <section class="chapter intro" data-chapter="0">
+      <div class="card">
+        <h1>1バイトの旅</h1>
+        <p>キーボードで押した「A」の 1 文字が、マイコンの中を通って LED を光らせるまで。<br>
+          8 ビットの小さなデータが進む道のりを、3D で追いかけます。</p>
+        <p class="hint">↓ スクロールして進む</p>
+      </div>
+    </section>
+
+    <section class="chapter right" data-chapter="1">
+      <div class="card">
+        <div class="no">CHAPTER 1</div>
+        <h2>「A」は 0x41 という数字になる</h2>
+        <p>コンピューターは文字を知りません。「A」は文字コードで <code>0x41</code>、2 進数で <code>0100 0001</code> という 8 ビットの数字です。</p>
+        <p>この 1 バイトが、通信線（UART）の上を 1 ビットずつ、順番に流れていきます。</p>
+      </div>
+    </section>
+
+    <section class="chapter" data-chapter="2">
+      <div class="card">
+        <div class="no">CHAPTER 2</div>
+        <h2>マイコンの入り口で受け止める</h2>
+        <p>8 ビットそろうと、マイコンは「受信しました」と割り込みを起こします。今している仕事をいったん止めて、届いたバイトを受け取る合図です。</p>
+        <p>でも、ゆっくり処理していると次の文字が来てしまいます。そこで、まず一時置き場にしまいます。</p>
+      </div>
+    </section>
+
+    <section class="chapter" data-chapter="3">
+      <div class="card">
+        <div class="no">CHAPTER 3</div>
+        <h2>終わりのない棚（リングバッファ）</h2>
+        <p>一時置き場は 8 マスの輪です。<code>buf[head &amp; 7] = 0x41;</code> の 1 行で空いているマスに入れて、<code>head</code> を 1 つ進めます。</p>
+        <p>最後のマスまで行ったら先頭へ戻るので、メモリを増やさずに受け取り続けられます。</p>
+      </div>
+    </section>
+
+    <section class="chapter right" data-chapter="4">
+      <div class="card">
+        <div class="no">CHAPTER 4</div>
+        <h2>CPU が取り出して、ビットに分ける</h2>
+        <p>手が空いた CPU は <code>tail</code> の位置から 1 バイト取り出します。そしてそのまま 8 個の LED を並べた出力ポートへ書き込みます。</p>
+        <p><code>PORTB = 0x41;</code> の 1 行で、1 のビットの LED だけが光ります。</p>
+      </div>
+    </section>
+
+    <section class="chapter right" data-chapter="5">
+      <div class="card">
+        <div class="no">CHAPTER 5</div>
+        <h2>0100 0001 が光になった</h2>
+        <p>左から bit7 … bit0。光っているのは bit6 と bit0、つまり 64 + 1 = 65 = <code>0x41</code> = 「A」です。</p>
+        <p>キーを押してから LED が光るまで、かかる時間は 1 ミリ秒ほどです。</p>
+      </div>
+    </section>
+
+    <section class="chapter" data-chapter="6">
+      <div class="card">
+        <div class="no">EPILOGUE</div>
+        <h2>小さな仕組みの積み重ね</h2>
+        <p>この旅に出てきたビット操作とリングバッファは、図と短い C のコードで詳しく解説しています。</p>
+        <p class="links"><a href="../learn-c/">C言語 なるほど図解へ</a><a href="../">ポートフォリオへ</a></p>
+        <p class="credit">3D モデルは画像ファイルを使わず、すべて three.js のコードで組み立てています。</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="story.js"></script>
+</body>
+</html>
