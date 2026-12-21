@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タスク管理 | ry portfolio</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .todo-list { list-style: none; margin: 0; padding: 0; }
+    .todo-list li {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 4px; border-bottom: 1px solid var(--border);
+    }
+    .todo-list li span { flex: 1; word-break: break-all; }
+    .todo-list li.done span { text-decoration: line-through; color: var(--muted); }
+    .summary { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px; color: var(--muted); }
+    .empty { color: var(--muted); font-size: 14px; padding: 12px 4px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>タスク管理</h1>
+    <p class="lead">追加・完了・削除・絞り込みができます。内容はこのブラウザに保存されます。</p>
+
+    <div class="panel">
+      <form id="add-form" class="row">
+        <input id="new-title" type="text" placeholder="やることを入力" maxlength="100" autocomplete="off">
+        <button type="submit">追加</button>
+      </form>
+      <p id="error" class="error"></p>
+    </div>
+
+    <div class="panel">
+      <div class="row" id="filters">
+        <button type="button" class="secondary" data-filter="all" aria-pressed="true">すべて</button>
+        <button type="button" class="secondary" data-filter="active" aria-pressed="false">未完了</button>
+        <button type="button" class="secondary" data-filter="done" aria-pressed="false">完了</button>
+      </div>
+      <ul id="list" class="todo-list"></ul>
+      <div class="summary">
+        <span id="count"></span>
+        <button type="button" class="secondary" id="clear-done">完了したものを削除</button>
+      </div>
+    </div>
+
+    <a class="back" href="../../">&larr; ポートフォリオに戻る</a>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

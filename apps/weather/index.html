@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>天気予報 | ry portfolio</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+    .day { background: var(--bg); border-radius: 8px; padding: 12px 8px; text-align: center; font-size: 14px; }
+    .day .icon { font-size: 30px; line-height: 1.4; }
+    .day .max { color: var(--danger); font-weight: 700; }
+    .day .min { color: var(--accent); }
+    .day small { color: var(--muted); display: block; }
+    .candidates button { margin: 4px 4px 0 0; }
+    .status { color: var(--muted); font-size: 14px; }
+    .credit { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>天気予報</h1>
+    <p class="lead">都市名を入れると 7 日間の天気を表示します。</p>
+
+    <div class="panel">
+      <form id="search-form" class="row">
+        <input id="city" type="text" placeholder="例: 東京、大阪、札幌" autocomplete="off">
+        <button type="submit">検索</button>
+      </form>
+      <p id="error" class="error"></p>
+      <div id="candidates" class="candidates"></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="place" style="font-size:16px;margin:0 0 12px">場所を選んでください</h2>
+      <p id="status" class="status"></p>
+      <div id="days" class="days"></div>
+    </div>
+
+    <p class="credit">データ: <a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0）</p>
+    <a class="back" href="../../">&larr; ポートフォリオに戻る</a>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

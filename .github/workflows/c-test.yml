@@ -1,0 +1,18 @@
+name: C tests
+
+on:
+  push:
+    paths: ["c/**", ".github/workflows/c-test.yml"]
+  pull_request:
+    paths: ["c/**", ".github/workflows/c-test.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run tests (${{ matrix.cc }})
+        run: make -C c/ringbuffer test CC=${{ matrix.cc }}

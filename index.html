@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ry | Portfolio</title>
+  <meta name="description" content="Web アプリと組み込み向け C 言語の制作物をまとめたポートフォリオです。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="./">ry / portfolio</a>
+      <nav>
+        <a href="#works">Works</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>動くものを、説明できるコードで。</h1>
+        <p>
+          Web アプリと組み込み向けの C 言語を中心に作っています。
+          このサイトの作品はすべてフレームワークなしで書いていて、
+          1 行ずつ理由を説明できることを大事にしています。
+        </p>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="container">
+        <h2>Works</h2>
+        <div class="grid">
+          <article class="card" style="border-color:var(--accent)">
+            <h3>C言語 なるほど図解</h3>
+            <div class="tags"><span class="tag">C</span><span class="tag">ビット操作</span><span class="tag">ポインタ</span><span class="tag">図解</span></div>
+            <p>10 行前後の C のコードと、触って動く図で「メモリの中で何が起きているか」を説明するページ。ビット操作・ポインタ・リングバッファ。</p>
+            <div class="links">
+              <a href="learn-c/">見る</a>
+              <a href="https://github.com/xiangzeling864-crypto/test/tree/main/learn-c">コード</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>タスク管理</h3>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">localStorage</span></div>
+            <p>追加・完了・削除・絞り込みができる ToDo アプリ。ブラウザを閉じても内容が残ります。</p>
+            <div class="links">
+              <a href="apps/todo/">デモ</a>
+              <a href="https://github.com/xiangzeling864-crypto/test/tree/main/apps/todo">コード</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>家計簿</h3>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">CSV</span></div>
+            <p>収入と支出を記録し、カテゴリ別の割合を円グラフで表示。CSV で書き出せます。グラフはライブラリを使わず Canvas で描画。</p>
+            <div class="links">
+              <a href="apps/kakeibo/">デモ</a>
+              <a href="https://github.com/xiangzeling864-crypto/test/tree/main/apps/kakeibo">コード</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>天気予報</h3>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">fetch</span><span class="tag">REST API</span></div>
+            <p>都市名で検索して 7 日間の天気を表示。外部 API の呼び出しとエラー処理（通信失敗・該当なし）を実装。</p>
+            <div class="links">
+              <a href="apps/weather/">デモ</a>
+              <a href="https://github.com/xiangzeling864-crypto/test/tree/main/apps/weather">コード</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>リングバッファ（C 言語）</h3>
+            <div class="tags"><span class="tag">C99</span><span class="tag">組み込み</span><span class="tag">単体テスト</span></div>
+            <p>UART 受信などで使う固定長キュー。malloc を使わず、満杯・空・折り返しをテストで確認。GitHub Actions で自動テスト。</p>
+            <div class="links">
+              <a href="https://github.com/xiangzeling864-crypto/test/tree/main/c/ringbuffer">コード</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <table class="skills">
+          <tr><th>言語</th><td>C / JavaScript / HTML / CSS</td></tr>
+          <tr><th>Web</th><td>DOM 操作、fetch による API 連携、localStorage、Canvas、レスポンシブ対応</td></tr>
+          <tr><th>組み込み</th><td>静的メモリ管理、データシートを読んだうえでの実装、単体テスト</td></tr>
+          <tr><th>ツール</th><td>Git / GitHub / GitHub Actions / VS Code</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>お仕事のご相談は GitHub からご連絡ください。</p>
+        <p><a href="https://github.com/xiangzeling864-crypto">github.com/xiangzeling864-crypto</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; 2026 ry</div>
+  </footer>
+</body>
+</html>
