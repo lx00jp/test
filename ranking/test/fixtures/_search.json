@@ -1,0 +1,485 @@
+{
+  "count": 30,
+  "page": 1,
+  "hits": 30,
+  "Items": [
+    {
+      "itemName": "【サンプル】まとめ買い 訳あり 架空の商品 01 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000001",
+      "itemPrice": 987,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-01/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-01%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-01.jpg?_ex=128x128"
+      ],
+      "shopName": "見本ストア 楽天市場店",
+      "reviewCount": 149,
+      "reviewAverage": 3.7,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】送料無料 新色 架空の商品 02 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000002",
+      "itemPrice": 1294,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-02/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-02%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-02.jpg?_ex=128x128"
+      ],
+      "shopName": "テスト屋",
+      "reviewCount": 286,
+      "reviewAverage": 3.8,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】ポイント10倍 大容量 架空の商品 03 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000003",
+      "itemPrice": 2001,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-03/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-03%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-03.jpg?_ex=128x128"
+      ],
+      "shopName": "ダミー本舗",
+      "reviewCount": 423,
+      "reviewAverage": 3.9,
+      "taxFlag": 0,
+      "postageFlag": 1,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】<script>alert(1)</script> & \"引用\" 入りの商品名 04",
+      "itemCode": "sample-shop:10000004",
+      "itemPrice": 2508,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-04/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-04%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-04.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 560,
+      "reviewAverage": 4,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】お試し 定番 架空の商品 05 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000005",
+      "itemPrice": 3015,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-05/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-05%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-05.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 697,
+      "reviewAverage": 4.1,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】定番 公式 架空の商品 06 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000006",
+      "itemPrice": 4022,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-06/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-06%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-06.jpg?_ex=128x128"
+      ],
+      "shopName": "見本ストア 楽天市場店",
+      "reviewCount": 834,
+      "reviewAverage": 4.2,
+      "taxFlag": 0,
+      "postageFlag": 1,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】新色 送料無料 架空の商品 07 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000007",
+      "itemPrice": 5529,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-07/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-07%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-07.jpg?_ex=128x128"
+      ],
+      "shopName": "テスト屋",
+      "reviewCount": 0,
+      "reviewAverage": 0,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】2個セット お試し 架空の商品 08 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000008",
+      "itemPrice": 8036,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-08/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-08%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-08.jpg?_ex=128x128"
+      ],
+      "shopName": "ダミー本舗",
+      "reviewCount": 1108,
+      "reviewAverage": 4.4,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】公式 2個セット 架空の商品 09 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000009",
+      "itemPrice": 12863,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-09/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-09%2F",
+      "mediumImageUrls": [],
+      "shopName": "サンプル商店",
+      "reviewCount": 1245,
+      "reviewAverage": 4.5,
+      "taxFlag": 0,
+      "postageFlag": 1,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】大容量 まとめ買い 架空の商品 10 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000010",
+      "itemPrice": 19870,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-10/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-10%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-10.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 1382,
+      "reviewAverage": 4.6,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】まとめ買い 訳あり 架空の商品 11 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000011",
+      "itemPrice": 39877,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-11/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-11%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-11.jpg?_ex=128x128"
+      ],
+      "shopName": "見本ストア 楽天市場店",
+      "reviewCount": 1519,
+      "reviewAverage": 4.7,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】送料無料 新色 架空の商品 12 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000012",
+      "itemPrice": 582,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-12/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-12%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-12.jpg?_ex=128x128"
+      ],
+      "shopName": "テスト屋",
+      "reviewCount": 1656,
+      "reviewAverage": 4.8,
+      "taxFlag": 0,
+      "postageFlag": 1,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】ポイント10倍 大容量 架空の商品 13 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000013",
+      "itemPrice": 981,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-13/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-13%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-13.jpg?_ex=128x128"
+      ],
+      "shopName": "ダミー本舗",
+      "reviewCount": 1793,
+      "reviewAverage": 4.9,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】訳あり ポイント10倍 架空の商品 14 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000014",
+      "itemPrice": 1288,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-14/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-14%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-14.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 1930,
+      "reviewAverage": 3.6,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】お試し 定番 架空の商品 15 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000015",
+      "itemPrice": 1995,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-15/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-15%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-15.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 2067,
+      "reviewAverage": 3.7,
+      "taxFlag": 0,
+      "postageFlag": 1,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】定番 公式 架空の商品 16 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000016",
+      "itemPrice": 2502,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-16/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-16%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-16.jpg?_ex=128x128"
+      ],
+      "shopName": "見本ストア 楽天市場店",
+      "reviewCount": 2204,
+      "reviewAverage": 3.8,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】新色 送料無料 架空の商品 17 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000017",
+      "itemPrice": 3009,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-17/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-17%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-17.jpg?_ex=128x128"
+      ],
+      "shopName": "テスト屋",
+      "reviewCount": 2341,
+      "reviewAverage": 3.9,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】2個セット お試し 架空の商品 18 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000018",
+      "itemPrice": 4016,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-18/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-18%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-18.jpg?_ex=128x128"
+      ],
+      "shopName": "ダミー本舗",
+      "reviewCount": 2478,
+      "reviewAverage": 4,
+      "taxFlag": 0,
+      "postageFlag": 1,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】公式 2個セット 架空の商品 19 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000019",
+      "itemPrice": 5523,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-19/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-19%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-19.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 2615,
+      "reviewAverage": 4.1,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】大容量 まとめ買い 架空の商品 20 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000020",
+      "itemPrice": 8030,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-20/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-20%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-20.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 2752,
+      "reviewAverage": 4.2,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】まとめ買い 訳あり 架空の商品 21 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000021",
+      "itemPrice": 12857,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-21/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-21%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-21.jpg?_ex=128x128"
+      ],
+      "shopName": "見本ストア 楽天市場店",
+      "reviewCount": 2889,
+      "reviewAverage": 4.3,
+      "taxFlag": 0,
+      "postageFlag": 1,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】送料無料 新色 架空の商品 22 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000022",
+      "itemPrice": 19864,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-22/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-22%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-22.jpg?_ex=128x128"
+      ],
+      "shopName": "テスト屋",
+      "reviewCount": 3026,
+      "reviewAverage": 4.4,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】ポイント10倍 大容量 架空の商品 23 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000023",
+      "itemPrice": 39871,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-23/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-23%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-23.jpg?_ex=128x128"
+      ],
+      "shopName": "ダミー本舗",
+      "reviewCount": 3163,
+      "reviewAverage": 4.5,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】訳あり ポイント10倍 架空の商品 24 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000024",
+      "itemPrice": 576,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-24/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-24%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-24.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 3300,
+      "reviewAverage": 4.6,
+      "taxFlag": 0,
+      "postageFlag": 1,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】お試し 定番 架空の商品 25 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000025",
+      "itemPrice": 1065,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-25/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-25%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-25.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 3437,
+      "reviewAverage": 4.7,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】定番 公式 架空の商品 26 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000026",
+      "itemPrice": 1282,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-26/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-26%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-26.jpg?_ex=128x128"
+      ],
+      "shopName": "見本ストア 楽天市場店",
+      "reviewCount": 3574,
+      "reviewAverage": 4.8,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】新色 送料無料 架空の商品 27 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000027",
+      "itemPrice": 1989,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-27/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-27%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-27.jpg?_ex=128x128"
+      ],
+      "shopName": "テスト屋",
+      "reviewCount": 3711,
+      "reviewAverage": 4.9,
+      "taxFlag": 0,
+      "postageFlag": 1,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】2個セット お試し 架空の商品 28 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000028",
+      "itemPrice": 2496,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-28/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-28%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-28.jpg?_ex=128x128"
+      ],
+      "shopName": "ダミー本舗",
+      "reviewCount": 3848,
+      "reviewAverage": 3.6,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】公式 2個セット 架空の商品 29 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000029",
+      "itemPrice": 3003,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-29/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-29%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-29.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 3985,
+      "reviewAverage": 3.7,
+      "taxFlag": 0,
+      "postageFlag": 0,
+      "genreId": "000000"
+    },
+    {
+      "itemName": "【サンプル】大容量 まとめ買い 架空の商品 30 表示確認のための長い商品名がここに入ります 色・サイズ選択可",
+      "itemCode": "sample-shop:10000030",
+      "itemPrice": 4010,
+      "itemUrl": "https://item.rakuten.co.jp/sample-shop/sample-30/",
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/00000000.00000000.00000000.00000000/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsample-shop%2Fsample-30%2F",
+      "mediumImageUrls": [
+        "https://thumbnail.image.rakuten.co.jp/@0_mall/sample-shop/cabinet/sample-30.jpg?_ex=128x128"
+      ],
+      "shopName": "サンプル商店",
+      "reviewCount": 4122,
+      "reviewAverage": 3.8,
+      "taxFlag": 0,
+      "postageFlag": 1,
+      "genreId": "000000"
+    }
+  ]
+}

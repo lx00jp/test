@@ -1,0 +1,90 @@
+name: Ranking site
+
+# 売れ筋ランキングサイト（ranking/）を、毎日 API から作り直して Cloudflare Pages に公開する。
+# 必要な設定（Settings → Secrets and variables → Actions）は ranking/README.md を参照。
+#   Secrets  : RAKUTEN_APP_ID, RAKUTEN_ACCESS_KEY, RAKUTEN_AFFILIATE_ID, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+#   Variables: RANKING_SITE_URL, CF_PAGES_PROJECT, GOOGLE_SITE_VERIFICATION（任意）
+
+on:
+  schedule:
+    - cron: "17 20 * * *"   # 毎日 05:17（日本時間）
+  workflow_dispatch:         # Actions タブから手動でも実行できる
+  push:
+    paths: ["ranking/**", ".github/workflows/ranking.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ranking-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test
+        run: node --test ranking/test/build.test.mjs
+
+      # 設定がそろっているかを調べる（値そのものは出力しない）
+      - name: Check settings
+        id: ready
+        env:
+          SITE_URL: ${{ vars.RANKING_SITE_URL }}
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+        run: |
+          build=true
+          deploy=true
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CF_PAGES_PROJECT" ]; then
+            deploy=false
+            echo "::notice title=まだ公開の準備ができていません::Secrets の CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID と、Variables の CF_PAGES_PROJECT を設定すると、公開先が用意されます（手順: ranking/README.md）。"
+          fi
+          if [ -z "$SITE_URL" ] || [ -z "$RAKUTEN_APP_ID" ] || [ -z "$RAKUTEN_ACCESS_KEY" ]; then
+            build=false
+            echo "::notice title=まだ取得の準備ができていません::Secrets の RAKUTEN_APP_ID / RAKUTEN_ACCESS_KEY と、Variables の RANKING_SITE_URL を設定すると、楽天 API からの取得が始まります（手順: ranking/README.md）。"
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+
+      # 公開先のプロジェクトを用意して、その URL が RANKING_SITE_URL と合っているかを知らせる。
+      # 楽天の設定がまだでも動くので、最初の実行で「サイトの URL」がわかる。
+      - name: Prepare Cloudflare Pages project
+        if: steps.ready.outputs.deploy == 'true' && github.ref == 'refs/heads/main'
+        env:
+          SITE_URL: ${{ vars.RANKING_SITE_URL }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+        run: |
+          # プロジェクトがまだなければ作る（すでにあるときのエラーは無視する）
+          npx --yes wrangler@4 pages project create "$CF_PAGES_PROJECT" --production-branch main || true
+          node ranking/cloudflare-project.mjs
+
+      - name: Build (fetch from Rakuten API)
+        if: steps.ready.outputs.build == 'true'
+        env:
+          SITE_URL: ${{ vars.RANKING_SITE_URL }}
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+        run: node ranking/build.mjs
+
+      # 公開するのは main ブランチのときだけ。ほかのブランチでは、取得と生成ができることの確認まで。
+      - name: Deploy to Cloudflare Pages
+        if: steps.ready.outputs.build == 'true' && steps.ready.outputs.deploy == 'true' && github.ref == 'refs/heads/main'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+        run: npx --yes wrangler@4 pages deploy ranking/dist --project-name "$CF_PAGES_PROJECT" --branch main

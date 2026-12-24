@@ -1,0 +1,152 @@
+/* 売れ筋ランキングサイトのスタイル。JavaScript は使わず、この 1 ファイルだけで表示する。
+   色は :root の変数にまとめてあり、OS がダークモードのときは暗い配色に切り替わる。 */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1c2230;
+  --muted: #5b6475;
+  --line: #e2e5eb;
+  --brand: #0e5a66;
+  --brand-soft: #e6f2f3;
+  --cta: #d9480f;
+  --cta-text: #ffffff;
+  --star: #e8a400;
+  --gold: #c99700;
+  --radius: 12px;
+  color-scheme: light dark;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151b;
+    --surface: #1b2029;
+    --text: #eceff4;
+    --muted: #a3acbb;
+    --line: #2c333f;
+    --brand: #6cc7d3;
+    --brand-soft: #18313a;
+    --cta: #f76707;
+    --cta-text: #1a1005;
+    --gold: #e2b93b;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.75; font-size: 16px; }
+a { color: var(--brand); }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.4; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* いちばん上の広告表記（景品表示法のステルスマーケティング規制への対応。消さないこと） */
+.pr-note { margin: 0; padding: 6px 16px; font-size: 12px; text-align: center; background: var(--brand-soft); color: var(--text); }
+.pr-note b { display: inline-block; margin-right: 6px; padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; font-size: 11px; }
+.sample-note { margin: 0; padding: 8px 16px; font-size: 13px; text-align: center; background: #fff3bf; color: #5c3c00; font-weight: 700; }
+
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 56px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.logo { font-weight: 800; font-size: 18px; text-decoration: none; color: var(--text); letter-spacing: 0.02em; }
+.site-header nav a { margin-left: 16px; font-size: 14px; text-decoration: none; color: var(--muted); }
+.site-header nav a:first-child { margin-left: 0; }
+.site-header nav a:hover { color: var(--brand); }
+
+main { padding-top: 16px; padding-bottom: 48px; }
+.breadcrumb { font-size: 13px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.breadcrumb a { color: var(--muted); }
+
+.page-head { padding: 16px 0 8px; }
+.page-head h1 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 34px); }
+.page-head.home h1 { font-size: clamp(24px, 5.4vw, 38px); }
+.updated { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.lead { margin: 0; max-width: 46em; }
+h2 { font-size: 20px; margin: 40px 0 12px; padding-left: 10px; border-left: 4px solid var(--brand); }
+.page-head + section > h2 { margin-top: 24px; }
+.section-note { margin: -4px 0 16px; font-size: 14px; color: var(--muted); }
+
+/* 集計 */
+.stats-grid { display: grid; gap: 16px; grid-template-columns: 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.stats dl { margin: 0; display: grid; gap: 8px; }
+.stats dl div { display: grid; grid-template-columns: 11em 1fr; gap: 8px; font-size: 14px; }
+.stats dt { color: var(--muted); }
+.stats dd { margin: 0; font-weight: 700; }
+.buckets { width: 100%; border-collapse: collapse; font-size: 14px; }
+.buckets caption { text-align: left; color: var(--muted); padding-bottom: 6px; }
+.buckets th { text-align: left; font-weight: 400; white-space: nowrap; padding: 3px 10px 3px 0; width: 1%; }
+.buckets td { padding: 3px 0; }
+.buckets td.n { width: 2.5em; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.meter { display: block; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 99px; background: var(--brand); }
+
+/* 商品の一覧 */
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr; }
+.item { display: grid; grid-template-columns: 112px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; scroll-margin-top: 12px; }
+.item.top { border-color: var(--gold); }
+.thumb { display: block; width: 112px; height: 112px; border-radius: 8px; overflow: hidden; background: #fff; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.noimg { display: grid; place-items: center; width: 100%; height: 100%; font-size: 12px; color: var(--muted); background: var(--bg); }
+.item-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.item-body p { margin: 0; }
+.rank { font-size: 13px; color: var(--muted); font-weight: 700; }
+.rank b { font-size: 22px; color: var(--text); margin-right: 1px; font-variant-numeric: tabular-nums; }
+.item.top .rank b { color: var(--gold); }
+.item-name { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.item-name a { color: var(--text); text-decoration: none; }
+.item-name a:hover { text-decoration: underline; }
+.price { font-size: 14px; }
+.price b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.price small, .review small { color: var(--muted); }
+.tag { display: inline-block; margin-left: 6px; padding: 0 8px; font-size: 12px; border-radius: 99px; background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+.review { font-size: 14px; }
+.star { color: var(--star); }
+.shop { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cta-row { margin-top: auto !important; padding-top: 6px; }
+.cta { display: inline-block; padding: 9px 18px; border-radius: 99px; background: var(--cta); color: var(--cta-text); font-weight: 700; font-size: 14px; text-decoration: none; }
+.cta:hover { filter: brightness(1.08); }
+.cta::after { content: " ›"; }
+
+/* 選び方 */
+.points { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.point { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.point h3 { margin: 0 0 6px; font-size: 16px; }
+.point p { margin: 0; font-size: 14px; }
+
+.basis p { font-size: 14px; color: var(--muted); max-width: 52em; }
+
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips a { display: inline-block; padding: 6px 14px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; text-decoration: none; }
+.chips a:hover { border-color: var(--brand); }
+
+/* トップページのカード */
+.list-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.list-card a { display: block; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; text-decoration: none; color: var(--text); }
+.list-card a:hover { border-color: var(--brand); }
+.list-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--brand); }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.thumbs img, .thumbs .noimg { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; background: #fff; display: block; }
+.first { margin: 10px 0 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.first span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+
+.prose { max-width: 46em; }
+.prose h1 { font-size: 28px; margin: 16px 0; }
+.prose p { font-size: 15px; }
+
+.site-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 24px 0 32px; font-size: 13px; color: var(--muted); }
+.site-footer p { margin: 0 0 8px; }
+.site-footer a { color: var(--muted); }
+.credit { margin-top: 12px !important; }
+
+@media (min-width: 720px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; padding: 20px; }
+  .points { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 900px) {
+  .items { grid-template-columns: 1fr 1fr; }
+  .item { grid-template-columns: 128px 1fr; }
+  .thumb { width: 128px; height: 128px; }
+}
+@media (max-width: 380px) {
+  .item { grid-template-columns: 88px 1fr; gap: 10px; padding: 12px; }
+  .thumb { width: 88px; height: 88px; }
+  .stats dl div { grid-template-columns: 1fr; gap: 0; }
+}

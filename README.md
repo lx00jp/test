@@ -16,6 +16,11 @@ Web アプリと組み込み向け C 言語の制作物をまとめたポート�
 | [`apps/weather/`](apps/weather/) | 天気予報 | Open-Meteo API を 2 段階で呼ぶ。通信失敗・該当なし・候補が複数のときの処理 | [デモ](https://test-one-iota-54.vercel.app/apps/weather/) |
 | [`c/ringbuffer/`](c/ringbuffer/) | リングバッファ（C99） | malloc なし、2 のべき乗マスクで折り返し、`size_t` のオーバーフローまでテスト | コードのみ |
 
+## 売れ筋デイリー（別サイト）
+
+[`ranking/`](ranking/) は、楽天市場の売れ筋を公式 API で毎日取り込み、ランキングページを自動生成して Cloudflare Pages に公開する仕組みです（GitHub Actions で毎日実行）。
+このポートフォリオとは別のサイトとして公開します。公開までの手順は [`ranking/README.md`](ranking/README.md) にあります。
+
 ## 手元で動かす場合
 
 ```sh
