@@ -7,8 +7,9 @@
   <meta name="description" content="This letter is sealed with an expression. Open it and smile at your camera.">
   <meta name="robots" content="noindex">
   <!-- このページは「手紙が届いています」というリンクのプレビュー（OGP）を出すためだけの入口。
-       開いたらすぐ、手紙（# 以降）を持ったまま本体のページへ移る。手紙の中身は、ここでもサーバーへは送られない。 -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U0QZXiZoVtBgWDrHu652LevH6KEc/iUgioDguwx6IBs='; base-uri 'none'; form-action 'none'">
+       開いたらすぐ、手紙（# 以降）を持ったまま本体のページへ移る。手紙の中身は、ここでもサーバーへは送られない。
+       移る先は、かならずこのサイトの中にする（住所が「//」で始まると別のサイトと読まれるので、先頭の「/」を 1 つにそろえる）。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3j3VLbQ9oQ+WV8pTyfNSoQ6WGLTHIfD+agQZt21W8iE='; base-uri 'none'; form-action 'none'">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Egao Mail">
   <meta property="og:title" content="💌 You've got a letter">
@@ -17,7 +18,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script>location.replace(location.pathname.replace(/\/l(\/en)?\/?(index\.html)?$/,"/")+location.search+location.hash)</script>
+  <script>location.replace(location.pathname.replace(/\/l(\/en)?\/?(index\.html)?$/,"/").replace(/^\/+/,"/")+location.search+location.hash)</script>
 </head>
 <body>
   <p>Opening your letter…</p>

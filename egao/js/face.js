@@ -2,7 +2,7 @@
 // 方針:
 //   - 実行される JavaScript は、すべて自分のサイト（vendor/）から読む。
 //   - 大きなバイナリ 2 つ（WASM とモデル）だけ CDN から取り、SHA-256 が一致したものしか使わない。
-//     一度取ったら Cache Storage に置くので、2 回目からは通信なしで動く。
+//     一度取ったら Cache Storage に置くので、2 回目からは通信なしで動く（取り出すたびに SHA-256 をたしかめる）。
 //   - 映像はこのファイルの中で数値（表情の特徴量）に変えて返す。映像そのものは外へ渡さない。
 // 版を 0.10.21 に固定している理由は vendor/README.md に書いてある（1.x は計測データを送信するため）。
 
@@ -55,7 +55,10 @@ async function readCache(file) {
     const hit = await cache.match(cacheKey(file));
     if (!hit) return null;
     const buf = await hit.arrayBuffer();
-    return buf.byteLength === file.bytes ? buf : null;
+    // 保存してあったものも、使う前に毎回たしかめる。Cache Storage は同じサイトのほかのページからも書き換えられるため
+    if (await matches(buf, file)) return buf;
+    await cache.delete(cacheKey(file));
+    return null;
   } catch {
     return null;   // Cache Storage が使えない環境では、毎回ダウンロードする
   }
@@ -75,6 +78,14 @@ async function writeCache(file, buf) {
 async function sha256(buf) {
   const digest = await crypto.subtle.digest("SHA-256", buf);
   return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// 中身が、このファイルに書いてある SHA-256 と一致するか。1 バイトでも違えば使わない
+// （CDN での差し替え、通信中の破損、保存してあったものの書き換えへの備え）。
+// crypto.subtle は https か localhost でしか使えない。カメラも同じ条件なので、本番では必ず検証される。
+async function matches(buf, file) {
+  if (buf.byteLength !== file.bytes) return false;
+  return !crypto.subtle || (await sha256(buf)) === file.sha256;
 }
 
 async function download(url, onBytes) {
@@ -115,9 +126,7 @@ async function getFile(file, onBytes) {
   for (const url of file.urls) {
     try {
       const buf = await download(url, onBytes);
-      // 中身が 1 バイトでも違えば使わない（CDN での差し替えや、通信中の破損への備え）。
-      // crypto.subtle は https か localhost でしか使えない。カメラも同じ条件なので、本番では必ず検証される。
-      if (crypto.subtle && (await sha256(buf)) !== file.sha256) throw new Error("hash mismatch: " + url);
+      if (!(await matches(buf, file))) throw new Error("hash mismatch: " + url);
       onBytes(file.bytes);
       writeCache(file, buf);
       return buf;
@@ -183,6 +192,9 @@ async function doLoad() {
       {
         // CPU で動かす。GPU のほうが速い端末もあるが、機種ごとの不具合が多く「誰でも開けられる」を優先した
         baseOptions: { modelAssetBuffer: new Uint8Array(model), delegate: "CPU" },
+        // 映像を渡すための作業用の canvas。渡さないと MediaPipe はブラウザの名前を見て OffscreenCanvas を選ぶが、
+        // iOS 16 のアプリ内ブラウザのように「OffscreenCanvas はあるが WebGL は使えない」環境を見分けられない
+        canvas: document.createElement("canvas"),
         runningMode: mode.runningMode,
         numFaces: mode.numFaces,
         outputFaceBlendshapes: true,
@@ -191,6 +203,18 @@ async function doLoad() {
     URL.revokeObjectURL(wasmUrl);
   }
   report(1);
+}
+
+// 動かなくなった AI を捨てる。次の load() で、保存ずみのファイルから作り直される
+function discard() {
+  try {
+    landmarker?.close();
+  } catch {
+    // 壊れているものは、閉じるのにも失敗することがある
+  }
+  landmarker = null;
+  loading = null;
+  report(0);
 }
 
 async function setMode(runningMode, numFaces) {
@@ -264,10 +288,13 @@ export function closeCamera(video) {
   if (video) video.srcObject = null;
 }
 
-// カメラの映像を読みつづける。onFaces(顔の特徴量の配列, 前回からの秒数) が呼ばれる。戻り値は止めるための関数
-export async function watch(video, numFaces, onFaces) {
+const MAX_FAILS = 10;   // 続けてこの回数だけ読み取りに失敗したら、AI が壊れたとみなす
+
+// カメラの映像を読みつづける。onFaces(顔の特徴量の配列, 前回からの秒数) が呼ばれる。戻り値は止めるための関数。
+// AI が途中で動かなくなったら、読み取りをやめて onBroken() を呼ぶ
+export async function watch(video, numFaces, onFaces, onBroken) {
   await setMode("VIDEO", numFaces);
-  let alive = true, last = 0, wait = 45, seenTime = -1;
+  let alive = true, last = 0, wait = 45, seenTime = -1, fails = 0;
   const tick = () => {
     if (!alive) return;
     requestAnimationFrame(tick);
@@ -280,8 +307,16 @@ export async function watch(video, numFaces, onFaces) {
     let faces = [];
     try {
       faces = toFaces(landmarker.detectForVideo(video, now), video.videoWidth, video.videoHeight);
+      fails = 0;
     } catch (e) {
       console.warn(e);
+      // 1 コマだけの失敗は「顔なし」として読み飛ばす。続くなら待っても直らないので、作り直せるように捨てて知らせる
+      if (++fails >= MAX_FAILS) {
+        alive = false;
+        discard();
+        onBroken?.();
+        return;
+      }
     }
     // 推論は画面の描画と同じスレッドで動く。遅い端末でも演出が固まらないよう、推論時間の 1.7 倍は間をあける
     wait = Math.max(45, (performance.now() - now) * 1.7);
@@ -296,5 +331,10 @@ export async function readStill(image, numFaces) {
   await setMode("IMAGE", numFaces);
   const width = image.naturalWidth || image.videoWidth || image.width;
   const height = image.naturalHeight || image.videoHeight || image.height;
-  return toFaces(landmarker.detect(image), width, height);
+  try {
+    return toFaces(landmarker.detect(image), width, height);
+  } catch (e) {
+    discard();   // 次に試すときは、新しい AI で読む
+    throw e;
+  }
 }

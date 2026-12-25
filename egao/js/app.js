@@ -65,24 +65,29 @@ const session = {
 };
 
 let toastTimer = 0;
-function toast(text) {
+function toast(text, ms = 2200) {
   const box = $("toast");
   box.textContent = text;
   box.classList.add("on");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => box.classList.remove("on"), 2200);
+  toastTimer = setTimeout(() => box.classList.remove("on"), ms);
+}
+
+// 画像の保存・共有のあとに呼ぶ。アプリの中のブラウザは、ダウンロードを何も言わずに捨てることがある。
+// 成功したかどうかはページから分からないので、そういうブラウザでは開き直し方を伝えておく。
+// note: シートの中から呼ぶときの、案内を書く場所（シートはいちばん手前に出るので、ひとこと通知は後ろに隠れてしまう）
+function afterImage(result, note) {
+  if (result !== "downloaded" || !inAppBrowser()) return;
+  if (note) setT(note, "save.inapp");
+  else toast(t("save.inapp"), 6000);
 }
 
 function openDialog(dialog) {
-  if (dialog.open) return;
-  if (dialog.showModal) dialog.showModal();
-  else dialog.setAttribute("open", "");
+  if (!dialog.open) dialog.showModal();
 }
 
 function closeDialog(dialog) {
-  if (!dialog.open) return;
-  if (dialog.close) dialog.close();
-  else dialog.removeAttribute("open");
+  if (dialog.open) dialog.close();
 }
 
 function makeEnvelope(host, emoji) {
@@ -346,7 +351,7 @@ function seal() {
 
 // ===== 封ができた ============================================================
 
-let qrCanvas = null;   // 保存用の QR カード（ボタンを押してから作ると共有メニューが出せない端末があるので、先に作っておく）
+let qrCanvas = null;   // 保存用の QR カード（Promise）。押してから作ると共有メニューが出せない端末があるので、先に作りはじめる
 
 function showSealed() {
   try {
@@ -397,9 +402,10 @@ async function openQr() {
   drawQr($("qr-canvas"), qr);
   $("qr-caption").textContent = t("qr.caption", { cond });
   $("qr-note").hidden = qr.getModuleCount() <= 73;   // 73 マスを超えると、小さく印刷したときに読み取りにくい
+  $("qr-status").textContent = "";
+  delete $("qr-status").dataset.t;
   openDialog($("qr"));
-  qrCanvas = null;
-  qrCanvas = await qrCard(qr, { emoji: key.emoji, caption: t("qr.caption", { cond }), scan: t("qr.scan"), brand: t("brand"), foot: t("card.foot") });
+  qrCanvas = qrCard(qr, { emoji: key.emoji, caption: t("qr.caption", { cond }), scan: t("qr.scan"), brand: t("brand"), foot: t("card.foot") }).catch(() => null);
 }
 
 // ===== 届いた ================================================================
@@ -535,6 +541,11 @@ async function startUnlock() {
       const state = unlocker.update(faces, dt);
       paintGauge(key, state, faces);
       if (state.done) finishUnlock("camera", unlocker.stats, grabSnapshot(video));
+    }, () => {
+      // AI が途中で動かなくなった。止まった画面のまま待たせずに、ほかの開け方を見せる
+      if (run !== unlockRun) return;
+      backToEnvelope();
+      openAlt("aiBroken");
     });
   } catch (e) {
     console.warn(e);
@@ -597,7 +608,7 @@ function finishUnlock(via, stats, photo) {
 function openAlt(reason) {
   const box = $("alt-reason");
   let key = "";
-  if (reason === "aiFail") key = "alt.aiFail";
+  if (reason === "aiFail" || reason === "aiBroken") key = "alt." + reason;
   else if (reason) key = inAppBrowser() ? "alt.inapp" : { denied: "alt.denied", none: "alt.none" }[reason] || "alt.failed";
   box.hidden = !key;
   if (key) setT(box, key);
@@ -627,14 +638,17 @@ async function fileToCanvas(file, max) {
 async function openByPhoto(file) {
   const mine = current, status = $("alt-status"), key = keyByCode(current.letter.key);
   status.textContent = t("alt.checking");
-  let faces;
+  // どこで失敗したかで、伝えることが変わる（写真が読めない / AI を読み込めない / AI が動かない）
+  let step = "alt.photoBad", faces;
   try {
     const canvas = await fileToCanvas(file, 1024);
+    step = "alt.aiFail";
     await face.load(onAiProgress);
+    step = "alt.aiBroken";
     faces = await face.readStill(canvas, key.id === "two" ? 3 : 1);
   } catch (e) {
     console.warn(e);
-    status.textContent = t(face.isReady() ? "alt.photoNoFace" : "alt.aiFail");
+    if (current === mine && $("alt").open) status.textContent = t(step);
     return;
   }
   if (current !== mine || !$("alt").open) return;   // 調べているあいだに、別の画面へ移っていた
@@ -867,8 +881,10 @@ function bind() {
     if (!(await shareLink(shareText(letter, cond), url)) && (await copyText(url))) toast(t("sealed.copied"));
   });
   $("s-qr").addEventListener("click", openQr);
-  $("qr-save").addEventListener("click", () => {
-    if (qrCanvas) saveImage(qrCanvas, "egao-qr.png");
+  $("qr-save").addEventListener("click", async () => {
+    // カードはフォントの読み込みを待ってから描くので、開いた直後はまだできていないことがある。できあがりを待つ
+    const canvas = await qrCanvas;
+    if (canvas) afterImage(await saveImage(canvas, "egao-qr.png"), $("qr-status"));
   });
   $("qr-close").addEventListener("click", () => closeDialog($("qr")));
   $("s-try").addEventListener("click", () => go(sealed));
@@ -920,10 +936,14 @@ function bind() {
   hold.addEventListener("contextmenu", e => e.preventDefault());
   $("alt-close").addEventListener("click", () => closeDialog($("alt")));
   $("alt").addEventListener("close", holdEnd);
-  // シートの外側（暗いところ）を押したら閉じる
+  // シートの外側（暗いところ）を押したら閉じる。
+  // 暗いところを押しても、シートの中の余白を押しても、e.target はシート自身になる。押した位置で見分ける
   for (const dialog of document.querySelectorAll("dialog")) {
     dialog.addEventListener("click", e => {
-      if (e.target === dialog) closeDialog(dialog);
+      if (e.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+      if (!inside) closeDialog(dialog);
     });
   }
 
@@ -932,11 +952,11 @@ function bind() {
     const canvas = await resultCanvas;
     if (!canvas || !current) return;
     const rep = describeResult(keyByCode(current.letter.key), opened.get(current.id));
-    shareImage(canvas, "egao-result.png", rep.share + "\n" + appBase());
+    afterImage(await shareImage(canvas, "egao-result.png", rep.share + "\n" + appBase()));
   });
-  $("snap-save").addEventListener("click", () => saveImage($("snap-canvas"), "egao-opened.png"));
-  $("snap-send").addEventListener("click", () => {
-    shareImage($("snap-canvas"), "egao-opened.png", t("share.snap", { emoji: keyByCode(current.letter.key).emoji }));
+  $("snap-save").addEventListener("click", async () => afterImage(await saveImage($("snap-canvas"), "egao-opened.png")));
+  $("snap-send").addEventListener("click", async () => {
+    afterImage(await shareImage($("snap-canvas"), "egao-opened.png", t("share.snap", { emoji: keyByCode(current.letter.key).emoji })));
   });
   $("l-reply").addEventListener("click", reply);
   $("l-mine").addEventListener("click", writeMine);
@@ -948,7 +968,12 @@ function bind() {
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && view === "unlock" && cameraOn) backToEnvelope();
   });
-  window.addEventListener("pagehide", stopUnlock);
+  // ページを離れるときも同じ。封筒の画面まで戻しておかないと、「戻る」でこのページが復元されたとき（bfcache）に、
+  // カメラの止まった開封画面がそのまま出てしまう
+  window.addEventListener("pagehide", () => {
+    if (view === "unlock") backToEnvelope();
+    else stopUnlock();
+  });
 }
 
 // Web フォントは、画面を出したあとで読み込む（読み込みを待たせない）。通信量を節約する設定の人には読み込ませない

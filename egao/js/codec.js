@@ -18,6 +18,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 function clean(text, max, keepNewline) {
   let s = String(text ?? "").replace(/\r\n?/g, "\n");
   s = keepNewline ? s.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "") : s.replace(/[\u0000-\u001f\u007f]/g, " ");
+  // 相手のいないサロゲート（絵文字の半分だけ）も取り除く。手で打った文章には現れないが、リンクを作り変えれば入れられる。
+  // 残っていると、共有用のリンクを組み立てるとき（encodeURIComponent）にエラーになる
+  s = s.replace(/\p{Cs}/gu, "");
   s = s.trim();
   const chars = Array.from(s);   // 絵文字を途中で割らないように、コードポイント単位で数える
   return chars.length > max ? chars.slice(0, max).join("") : s;

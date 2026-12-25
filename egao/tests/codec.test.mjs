@@ -84,6 +84,44 @@ test("長すぎる入力は上限で切り、制御文字は取り除く", () =>
   assert.ok(got.msg.endsWith("😊"));
 });
 
+// 手で作り変えたリンクを組み立てる（バイトの並び・検算・目隠しは、codec.js の encodeLetter と同じ）
+function craft(text) {
+  const bytes = new Uint8Array(6 + text.length * 2 + 2);
+  bytes.set([1, 0, 0, 1, 0, 0]);   // 版 1・鍵 0・便せん 0・UTF-16・日付 0
+  for (let i = 0; i < text.length; i++) {
+    bytes[6 + i * 2] = text.charCodeAt(i) & 0xff;
+    bytes[7 + i * 2] = text.charCodeAt(i) >> 8;
+  }
+  let crc = 0xffff;
+  for (let i = 0; i < bytes.length - 2; i++) {
+    crc ^= bytes[i] << 8;
+    for (let b = 0; b < 8; b++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+  }
+  bytes[bytes.length - 2] = crc >> 8;
+  bytes[bytes.length - 1] = crc & 0xff;
+  let x = 0x9e3779b9 ^ bytes.length;
+  for (let i = 1; i < bytes.length; i++) {
+    x ^= x << 13; x >>>= 0;
+    x ^= x >>> 17;
+    x ^= x << 5; x >>>= 0;
+    bytes[i] ^= x & 0xff;
+  }
+  return "L" + Buffer.from(bytes).toString("base64url") + "z";
+}
+
+test("作り変えたリンクに「絵文字の半分だけ」が入っていても、壊れた文字は残さない", () => {
+  assert.equal(decodeLetter(craft("ゆうき\u0000はる\u0000こんにちは")).msg, "こんにちは");   // craft() が正しいリンクを作れていること
+  const got = decodeLetter(craft("ゆ\uD83Dうき\u0000は\uDE00る\u0000こん\uDE00\uD83Dにちは\uD83D"));
+  assert.deepEqual([got.to, got.from, got.msg], ["ゆうき", "はる", "こんにちは"]);
+  // 残っていると、返事の共有リンクを組み立てるところ（encodeURIComponent）で例外になる
+  assert.doesNotThrow(() => encodeURIComponent(got.to + got.from + got.msg));
+  // 正しい絵文字（つなぎ文字でできた家族の絵文字も）は、そのまま残る
+  assert.equal(decodeLetter(craft("\u0000\u0000😊と👨‍👩‍👧")).msg, "😊と👨‍👩‍👧");
+  // 書く側から入ってきた場合も同じ
+  assert.equal(decodeLetter(encodeLetter({ ...sample, to: "A\uD83D", msg: "\uDE00B😊" })).to, "A");
+  assert.equal(decodeLetter(encodeLetter({ ...sample, msg: "\uDE00B😊" })).msg, "B😊");
+});
+
 test("本文の改行は残す。前後の空白は落とす", () => {
   const got = decodeLetter(encodeLetter({ ...sample, msg: "  1 行目\r\n2 行目\n\n4 行目  " }));
   assert.equal(got.msg, "1 行目\n2 行目\n\n4 行目");

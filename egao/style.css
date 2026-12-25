@@ -1203,10 +1203,14 @@ body[data-view="unlock"] .foot {
 }
 
 .mirror {
+  --gap: clamp(14px, 5vh, 52px);
   position: relative;
-  width: min(74vw, 42vh, 330px);
+  width: min(74vw, 42vh, 330px);   /* dvh を知らない古いブラウザ用 */
+  /* 背の低い画面でも下の「うまくいかないとき」まで 1 画面に収まるように、残った高さに合わせて丸を小さくする。
+     346px は、丸のほかの部品（上のボタン・案内 2 行・コツ・えがお度・下のリンク）の高さの合計 */
+  width: clamp(150px, min(74vw, 100dvh - 346px - var(--gap)), 330px);
   aspect-ratio: 1;
-  margin: clamp(14px, 5vh, 52px) 0 0;
+  margin: var(--gap) 0 0;
 }
 
 .mirror video {
@@ -1541,11 +1545,14 @@ dialog.sheet::backdrop {
   line-height: 1.7;
 }
 
-.alt-option .alt-status {
+.alt-option .alt-status,
+.sheet > .alt-status {
   min-height: 1.7em;
   margin: 8px 0 0;
   color: var(--seal);
+  font-size: 0.88rem;
   font-weight: 700;
+  line-height: 1.7;
 }
 
 .alt-status:empty {
@@ -1590,13 +1597,17 @@ dialog.sheet::backdrop {
   z-index: 80;
   bottom: calc(24px + env(safe-area-inset-bottom));
   left: 50%;
+  width: max-content;
+  max-width: calc(100% - 32px);   /* 長い文は、画面からはみ出さずに折り返す */
   padding: 9px 20px;
-  border-radius: 999px;
+  border-radius: 22px;
   background: rgba(40, 25, 18, 0.92);
   color: #fff;
   font-size: 0.9rem;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 16px);

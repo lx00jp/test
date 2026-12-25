@@ -12,7 +12,7 @@
        script-src  … 実行できる JavaScript は自分のサイトのものだけ（wasm-unsafe-eval は AI 本体の WASM を動かすために必要）。
                      sha256-… は、すぐ下の 1 行スクリプトだけを通すための指紋。書き換えたら tests/site.test.mjs が教えてくれる。
        style-src / font-src … 自分のサイトと、Google Fonts（文字の形のデータ）だけ。 -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-I9W71qf/5iozK8h/WP9vV2i7UYzm/rHDnBlK3dRyETY='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/ https://unpkg.com/@mediapipe/tasks-vision@0.10.21/ https://storage.googleapis.com/mediapipe-models/; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-I9W71qf/5iozK8h/WP9vV2i7UYzm/rHDnBlK3dRyETY='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob:; media-src 'self' blob:; connect-src 'self' blob: https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/ https://unpkg.com/@mediapipe/tasks-vision@0.10.21/ https://storage.googleapis.com/mediapipe-models/; object-src 'none'; base-uri 'self'; form-action 'none'">
   <!-- 「/egao」のように末尾の / なしで開かれると、css や js の相対パスがずれて読めない。先に / つきへ移る -->
   <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 
@@ -85,7 +85,7 @@
       <section class="block">
         <h2 data-t="safe.title">安心して使えるように</h2>
         <ul class="safe">
-          <li><h3 data-t="safe.1t">映像は端末の中だけ</h3><p data-t="safe.1d">表情を読む AI は、あなたのブラウザの中で動きます。カメラの映像は、どこにも送信も保存もされません。</p></li>
+          <li><h3 data-t="safe.1t">映像は端末の中だけ</h3><p data-t="safe.1d">表情を読む AI は、あなたのブラウザの中で動きます。カメラの映像は、送信も録画もされません。残るのは、開いた瞬間の写真 1 枚だけ。それも端末の外には出ず、ページを閉じると消えます。</p></li>
           <li><h3 data-t="safe.2t">手紙はリンクの中だけ</h3><p data-t="safe.2d">手紙の文章はリンクそのものに入っていて、サーバーには保存されません。</p></li>
           <li><h3 data-t="safe.3t">登録なし・追跡なし</h3><p data-t="safe.3d">アカウントも、アクセス解析も、広告もありません。このページが通信できる相手は、ブラウザの仕組み（CSP）で、AI のファイルとフォントの配布元だけにしぼってあります。</p></li>
           <li><h3 data-t="safe.4t">鍵は「遊び」です</h3><p data-t="safe.4d">暗号ではないので、くわしい人なら笑わなくても読めてしまいます。パスワードなどの秘密は書かないでください。</p></li>
@@ -195,7 +195,7 @@
         </div>
       </div>
       <button type="button" class="btn wide" id="e-open" data-t="env.open">カメラをつけて開ける</button>
-      <p class="lock-note" data-t="env.privacy">映像はこの端末の中だけで処理され、どこにも送信・保存されません</p>
+      <p class="lock-note" data-t="env.privacy">映像はこの端末の中だけで処理され、送信も録画もされません</p>
       <button type="button" class="link" id="e-alt" data-t="env.alt">カメラを使わずに開ける</button>
       <p class="fine" id="e-date"></p>
     </section>
@@ -256,7 +256,7 @@
       <section class="card snap" id="l-snap" hidden>
         <h2 data-t="snap.title">開封の瞬間</h2>
         <canvas id="snap-canvas" width="1080" height="1320"></canvas>
-        <p class="fine" data-t="snap.note">この写真は、あなたの端末の中だけにあります。</p>
+        <p class="fine" data-t="snap.note">この写真は、あなたの端末の中だけにあります。ページを閉じると消えます。</p>
         <div class="actions">
           <button type="button" class="btn ghost small" id="snap-save" data-t="snap.save">写真を保存</button>
           <button type="button" class="btn small" id="snap-send" data-t="snap.send">送り主に見せる</button>
@@ -315,6 +315,7 @@
       <button type="button" class="btn small" id="qr-save" data-t="qr.save">画像を保存</button>
       <button type="button" class="link" id="qr-close" data-t="qr.close">閉じる</button>
     </div>
+    <p class="alt-status" id="qr-status" role="status" aria-live="polite"></p>
   </dialog>
 
   <template id="tpl-envelope">

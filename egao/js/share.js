@@ -82,35 +82,37 @@ function download(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-// 画像を共有メニューに渡す。対応していない環境ではダウンロードにする
-export async function shareImage(canvas, filename, text) {
-  const blob = await toBlob(canvas);
-  if (!blob) return;
-  const file = new File([blob], filename, { type: "image/png" });
-  if (canShare() && navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file], text });
-      return;
-    } catch (e) {
-      if (e.name === "AbortError") return;
-    }
+// 画像を共有メニューに渡してみる。戻り値: "shared" 渡せた / "closed" メニューが閉じられた・すでに出ている / null 渡せない
+async function tryShare(data) {
+  if (!canShare() || !navigator.canShare?.(data)) return null;
+  try {
+    await navigator.share(data);
+    return "shared";
+  } catch (e) {
+    // AbortError は、共有メニューを閉じただけ。InvalidStateError は、ボタンを続けて押して、すでにメニューが出ているとき
+    return e.name === "AbortError" || e.name === "InvalidStateError" ? "closed" : null;
   }
-  download(blob, filename);
 }
 
-// 画像を保存する。iPhone ではダウンロードしても「写真」に入らないので、共有メニュー（「画像を保存」がある）を使う
+// 画像を共有メニューに渡す。対応していない環境ではダウンロードにする。
+// 戻り値: "shared" / "closed" / "downloaded" ダウンロードにした / "failed" 画像を作れなかった
+export async function shareImage(canvas, filename, text) {
+  const blob = await toBlob(canvas);
+  if (!blob) return "failed";
+  const shared = await tryShare({ files: [new File([blob], filename, { type: "image/png" })], text });
+  if (shared) return shared;
+  download(blob, filename);
+  return "downloaded";
+}
+
+// 画像を保存する。iPhone ではダウンロードしても「写真」に入らないので、共有メニュー（「画像を保存」がある）を使う。
+// 戻り値は shareImage と同じ
 export async function saveImage(canvas, filename) {
   const blob = await toBlob(canvas);
-  if (!blob) return;
-  const file = new File([blob], filename, { type: "image/png" });
+  if (!blob) return "failed";
   const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (isApple && canShare() && navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file] });
-      return;
-    } catch (e) {
-      if (e.name === "AbortError") return;
-    }
-  }
+  const shared = isApple ? await tryShare({ files: [new File([blob], filename, { type: "image/png" })] }) : null;
+  if (shared) return shared;
   download(blob, filename);
+  return "downloaded";
 }
