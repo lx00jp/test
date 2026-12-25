@@ -467,6 +467,7 @@ function paintUnlock() {
   const key = keyByCode(current.letter.key);
   $("u-emoji").textContent = key.emoji;
   $("u-how").textContent = t(`key.${key.id}.how`);
+  $("u-tip").textContent = t(`key.${key.id}.tip`);   // うまく読み取ってもらうコツ（小さい字）
 }
 
 function setLoading(on) {

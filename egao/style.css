@@ -948,6 +948,13 @@ textarea:focus {
   gap: 10px;
 }
 
+/* 幅のせまいスマホでは 2 列だと説明が折れて読みにくいので、1 列にする */
+@media (max-width: 350px) {
+  .key-pick {
+    grid-template-columns: 1fr;
+  }
+}
+
 .key-opt,
 .theme-opt {
   position: relative;
@@ -1261,6 +1268,14 @@ body[data-view="unlock"] .foot {
   margin: 68px 0 4px;
   font-size: 1.18rem;
   font-weight: 900;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.stage-tip {
+  margin: 0 0 4px;
+  color: #c9b5a6;
+  font-size: 0.82rem;
   line-height: 1.6;
   text-wrap: balance;
 }

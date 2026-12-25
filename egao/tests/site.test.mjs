@@ -39,7 +39,7 @@ test("app.js が使う文言のキーは、すべて辞書にある", () => {
 
   // 組み立てて作るキー
   for (const k of KEYS) {
-    for (const part of ["name", "short", "how", "cond"]) assert.ok(`key.${k.id}.${part}` in DICT.ja, `key.${k.id}.${part}`);
+    for (const part of ["name", "short", "how", "tip", "cond"]) assert.ok(`key.${k.id}.${part}` in DICT.ja, `key.${k.id}.${part}`);
     if (k.id !== "smile") assert.ok(`key.${k.id}.done` in DICT.ja, `key.${k.id}.done`);
   }
   for (const type of ["sun", "bloom", "eyes", "shy", "oneSide", "instant"]) {
