@@ -82,6 +82,21 @@ test("処理が止まって時間が飛んでも、一気には開かない", ()
   assert.equal(u.update([smiling()], 60).done, false);
 });
 
+test("遅い端末（1 秒に 2〜3 コマ）でも、実際の時間とほぼ同じ速さで開く", () => {
+  const fast = hold(new Unlocker("smile"), [smiling()], 5);
+  // 1 秒に 3 コマ
+  const slow = new Unlocker("smile");
+  let t = 0;
+  while (!slow.update([smiling()], 1 / 3).done) t += 1 / 3;
+  assert.ok(t + 1 / 3 <= fast + 0.5, `20 コマ/秒で ${fast} 秒、3 コマ/秒で ${t + 1 / 3} 秒`);
+  // 開封レポートの秒数は、実際にかかった時間を出す（1 秒に 2 コマなら、4 コマで 2 秒）
+  const slower = new Unlocker("smile");
+  let frames = 0;
+  while (!slower.update([smiling()], 0.5).done) frames++;
+  assert.equal(frames + 1, 4);
+  assert.ok(Math.abs(slower.stats.seconds - 2) < 1e-9);
+});
+
 test("大笑い: 笑顔だけでは開かず、口を開けて笑うと開く", () => {
   assert.equal(hold(new Unlocker("laugh"), [smiling(0.9)], 6), null);
   assert.ok(hold(new Unlocker("laugh"), [face({ smile: 0.85, smileL: 0.85, smileR: 0.85, open: 0.2 })], 3) !== null);

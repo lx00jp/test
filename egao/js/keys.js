@@ -163,13 +163,17 @@ export class Unlocker {
   // faces: extractFeatures の結果の配列（大きい顔から順）、dt: 前回からの秒数
   update(faces, dt) {
     if (this.done) return this._state("done");
-    dt = Math.min(Math.max(dt, 0), 0.25);   // タブを離れて戻ったときなどに、一気に進まないようにする
+    // 1 コマぶんの時間には上限を置く（処理が止まって時間が飛んだときに、一気に進まないように）。
+    // 経過時間は 1 秒まで、ゲージを進める時間は 0.4 秒まで数える。
+    // 遅い端末（1 秒に 3 コマほど）でも、実際の時間とほぼ同じ速さでゲージが進む
+    const real = Math.min(Math.max(dt, 0), 1);
+    dt = Math.min(real, 0.4);
 
     if (!faces.length) {
       this._settle(0, dt);
       return this._state("noFace");
     }
-    this.seen += dt;
+    this.seen += real;
     const f = faces[0], e = this.ease, id = this.key.id;
 
     // 目の基準値を更新する。開く方向にはすばやく、閉じる方向にはゆっくり追従させる
