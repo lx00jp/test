@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>えがお便｜笑わないと読めない手紙</title>
+  <meta name="description" content="相手が笑顔になったときだけ開く手紙を、リンクひとつで送れます。表情を読む AI はブラウザの中で動き、カメラの映像は端末の外に出ません。アプリ不要・登録不要・無料。">
+
+  <!-- このページが通信できる相手を、ブラウザの仕組み（CSP）でしぼる。
+       connect-src … データを取りに行ける先は、自分のサイトと、AI のファイル（版も固定）の置き場所だけ。
+                     それ以外への通信は、どんなコードが紛れこんでもブラウザが止める。
+       script-src  … 実行できる JavaScript は自分のサイトのものだけ（wasm-unsafe-eval は AI 本体の WASM を動かすために必要）。
+                     sha256-… は、すぐ下の 1 行スクリプトだけを通すための指紋。書き換えたら tests/site.test.mjs が教えてくれる。
+       style-src / font-src … 自分のサイトと、Google Fonts（文字の形のデータ）だけ。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-I9W71qf/5iozK8h/WP9vV2i7UYzm/rHDnBlK3dRyETY='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/ https://unpkg.com/@mediapipe/tasks-vision@0.10.21/ https://storage.googleapis.com/mediapipe-models/; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <!-- 「/egao」のように末尾の / なしで開かれると、css や js の相対パスがずれて読めない。先に / つきへ移る -->
+  <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+
+  <meta name="theme-color" content="#fbf1e3">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="えがお便">
+  <meta property="og:title" content="えがお便｜笑わないと読めない手紙">
+  <meta property="og:description" content="相手が笑顔になったときだけ開く手紙を、リンクひとつで。アプリ不要・登録不要・無料。">
+  <meta property="og:image" content="https://test-one-iota-54.vercel.app/egao/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-view="home">
+  <header class="top">
+    <a class="brand" href="./" id="brand"><span class="brand-seal" aria-hidden="true"></span><span data-t="brand">えがお便</span></a>
+    <button type="button" class="link" id="lang" data-t="foot.lang">English</button>
+  </header>
+
+  <main>
+    <!-- ===== トップ ===== -->
+    <section class="view" id="v-home">
+      <div class="hero">
+        <div class="hero-text">
+          <h1><span data-t="home.h1a">笑わないと、</span><span data-t="home.h1b">読めない手紙。</span></h1>
+          <p class="lead" data-t="home.lead">相手が笑顔になったときだけ開く手紙を、リンクひとつで送れます。アプリ不要・登録不要・無料。</p>
+          <div class="actions">
+            <button type="button" class="btn" id="home-write" data-t="home.cta">手紙を書く</button>
+            <button type="button" class="btn ghost" id="home-demo" data-t="home.demo">まずは開けてみる</button>
+          </div>
+          <p class="lock-note" data-t="home.note">カメラの映像は、端末の外に出ません</p>
+        </div>
+        <div class="hero-art" id="hero-env" aria-hidden="true"></div>
+      </div>
+
+      <section class="block">
+        <h2 data-t="how.title">しくみ</h2>
+        <ol class="steps">
+          <li><span class="num" aria-hidden="true">1</span><div><h3 data-t="how.1t">書く</h3><p data-t="how.1d">伝えたいことを書いて、開け方（表情の鍵）を選びます。</p></div></li>
+          <li><span class="num" aria-hidden="true">2</span><div><h3 data-t="how.2t">送る</h3><p data-t="how.2d">できたリンクを LINE や DM で送るだけ。QR コードにして、プレゼントに添えることもできます。</p></div></li>
+          <li><span class="num" aria-hidden="true">3</span><div><h3 data-t="how.3t">笑うと、開く</h3><p data-t="how.3d">相手がカメラに向かって笑うと、AI が表情を読み取って封が開きます。</p></div></li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2 data-t="keys.title">鍵は 8 種類</h2>
+        <p class="sub" data-t="keys.lead">笑顔のほかにも、手紙に合わせて開け方を選べます。</p>
+        <ul class="key-grid" id="home-keys"></ul>
+      </section>
+
+      <section class="block">
+        <h2 data-t="uses.title">こんなときに</h2>
+        <div class="chips" id="home-uses">
+          <button type="button" class="chip" data-tpl="birthday" data-t="uses.1">誕生日のお祝いに</button>
+          <button type="button" class="chip" data-tpl="thanks" data-t="uses.2">面と向かうと照れる「ありがとう」に</button>
+          <button type="button" class="chip" data-tpl="sorry" data-t="uses.3">笑って受け取ってほしい「ごめんね」に</button>
+          <button type="button" class="chip" data-tpl="love" data-t="uses.4">言えなかった「すき」に</button>
+          <button type="button" class="chip" data-tpl="" data-t="uses.5">プレゼントやカードに QR を添えて</button>
+          <button type="button" class="chip" data-tpl="newyear" data-t="uses.6">初笑いで開く年賀状に</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 data-t="safe.title">安心して使えるように</h2>
+        <ul class="safe">
+          <li><h3 data-t="safe.1t">映像は端末の中だけ</h3><p data-t="safe.1d">表情を読む AI は、あなたのブラウザの中で動きます。カメラの映像は、どこにも送信も保存もされません。</p></li>
+          <li><h3 data-t="safe.2t">手紙はリンクの中だけ</h3><p data-t="safe.2d">手紙の文章はリンクそのものに入っていて、サーバーには保存されません。</p></li>
+          <li><h3 data-t="safe.3t">登録なし・追跡なし</h3><p data-t="safe.3d">アカウントも、アクセス解析も、広告もありません。このページが通信できる相手は、ブラウザの仕組み（CSP）で、AI のファイルとフォントの配布元だけにしぼってあります。</p></li>
+          <li><h3 data-t="safe.4t">鍵は「遊び」です</h3><p data-t="safe.4d">暗号ではないので、くわしい人なら笑わなくても読めてしまいます。パスワードなどの秘密は書かないでください。</p></li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2 data-t="faq.title">よくある質問</h2>
+        <div class="faq">
+          <details><summary data-t="faq.q1">カメラが使えない、使いたくないときは？</summary><p data-t="faq.a1">開ける画面の「カメラを使わずに開ける」から、写真を 1 枚撮って開ける方法と、ボタンの長押しで開ける方法を選べます。</p></details>
+          <details><summary data-t="faq.q2">本当に映像は送られていませんか？</summary><p data-t="faq.a2">はい。表情の判定は、すべて端末の中で行います。開ける画面で「AI を準備しています」の表示が消えたあとなら、機内モードにしても開封できるので、試してみてください。</p></details>
+          <details><summary data-t="faq.q3">お金はかかりますか？</summary><p data-t="faq.a3">かかりません。送るのも開けるのも無料で、登録もいりません。</p></details>
+          <details><summary data-t="faq.q4">送った手紙は、いつまで読めますか？</summary><p data-t="faq.a4">リンクが残っているかぎり、ずっと読めます。サーバーに保存していないので、こちらで消すこともできません。</p></details>
+          <details><summary data-t="faq.q5">どの端末で使えますか？</summary><p data-t="faq.a5">iPhone の Safari、Android の Chrome、パソコンの Chrome・Edge・Safari・Firefox の、ここ数年のバージョンで動きます。アプリの中のブラウザでカメラが動かないときは、Safari や Chrome で開き直してください。</p></details>
+        </div>
+      </section>
+
+      <div class="closing">
+        <button type="button" class="btn" id="home-write2" data-t="home.cta">手紙を書く</button>
+      </div>
+    </section>
+
+    <!-- ===== 書く ===== -->
+    <section class="view narrow" id="v-write" hidden>
+      <h1 class="page-title" data-t="write.title">手紙を書く</h1>
+      <form id="w-form" novalidate>
+        <label class="field">
+          <span class="label" data-t="write.to">だれに</span>
+          <input type="text" id="w-to" maxlength="20" autocomplete="off" enterkeyhint="next" data-t-ph="write.toPh" placeholder="ゆうき（なくても OK）">
+        </label>
+
+        <div class="field">
+          <label class="label" for="w-msg" data-t="write.msg">手紙</label>
+          <textarea id="w-msg" rows="6" maxlength="300" data-t-ph="write.msgPh" placeholder="伝えたいことを、どうぞ。"></textarea>
+          <div class="field-foot">
+            <span class="error" id="w-error" role="alert"></span>
+            <span class="count" id="w-count">0 / 300</span>
+          </div>
+          <div class="tpl">
+            <span class="tpl-label" data-t="write.tpl">書き出しの例</span>
+            <div class="chips small" id="w-tpls"></div>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="label" data-t="write.from">だれから</span>
+          <input type="text" id="w-from" maxlength="20" autocomplete="off" enterkeyhint="done" data-t-ph="write.fromPh" placeholder="はる（なくても OK）">
+        </label>
+
+        <fieldset class="field">
+          <legend class="label" data-t="write.key">開け方（表情の鍵）</legend>
+          <div class="key-pick" id="w-keys"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="label" data-t="write.theme">便せん</legend>
+          <div class="theme-pick" id="w-themes"></div>
+        </fieldset>
+
+        <div class="field">
+          <span class="label" data-t="write.preview">できあがり</span>
+          <article class="paper small" id="w-preview">
+            <p class="paper-to"></p>
+            <div class="paper-msg"></div>
+            <p class="paper-from"></p>
+          </article>
+        </div>
+
+        <button type="submit" class="btn wide" id="w-seal" data-t="write.seal">封をする</button>
+        <p class="fine" data-t="write.note">封をすると、送るためのリンクができます。手紙はリンクの中だけに入り、サーバーには保存されません。</p>
+      </form>
+    </section>
+
+    <!-- ===== 封ができた ===== -->
+    <section class="view narrow center" id="v-sealed" hidden>
+      <div class="env-stage stamp" id="s-env" aria-hidden="true"></div>
+      <h1 class="page-title" data-t="sealed.title">封ができました</h1>
+      <p class="lead" id="s-lead"></p>
+      <div class="link-box">
+        <input type="text" id="s-link" readonly aria-label="link">
+        <button type="button" class="btn small" id="s-copy" data-t="sealed.copy">リンクをコピー</button>
+      </div>
+      <div class="share-grid">
+        <a class="btn line" id="s-line" target="_blank" rel="noopener" data-t="sealed.line">LINE で送る</a>
+        <a class="btn xbtn" id="s-x" target="_blank" rel="noopener" data-t="sealed.x">X でポスト</a>
+        <button type="button" class="btn ghost" id="s-share" data-t="sealed.share">ほかのアプリで送る</button>
+        <button type="button" class="btn ghost" id="s-qr" data-t="sealed.qr">QR コードにする</button>
+      </div>
+      <p class="fine" data-t="sealed.tip">QR コードを印刷して、プレゼントやカードに貼ることもできます。</p>
+      <div class="actions column">
+        <button type="button" class="link" id="s-try" data-t="sealed.try">自分で開けてみる</button>
+        <button type="button" class="link" id="s-again" data-t="sealed.again">もう一通書く</button>
+      </div>
+    </section>
+
+    <!-- ===== 届いた ===== -->
+    <section class="view narrow center" id="v-envelope" hidden>
+      <p class="pill" id="e-demo" data-t="env.demo" hidden>これはお試し用の手紙です</p>
+      <div class="env-stage float" id="e-env" aria-hidden="true"></div>
+      <h1 class="page-title" id="e-title"></h1>
+      <p class="from" id="e-from"></p>
+      <div class="key-box">
+        <span class="key-box-emoji" id="e-emoji" aria-hidden="true"></span>
+        <div>
+          <p class="key-box-main" id="e-key"></p>
+          <p class="key-box-sub" id="e-how"></p>
+        </div>
+      </div>
+      <button type="button" class="btn wide" id="e-open" data-t="env.open">カメラをつけて開ける</button>
+      <p class="lock-note" data-t="env.privacy">映像はこの端末の中だけで処理され、どこにも送信・保存されません</p>
+      <button type="button" class="link" id="e-alt" data-t="env.alt">カメラを使わずに開ける</button>
+      <p class="fine" id="e-date"></p>
+    </section>
+
+    <!-- ===== 開ける（カメラ） ===== -->
+    <section class="view stage" id="v-unlock" hidden>
+      <div class="stage-top">
+        <button type="button" class="link light" id="u-cancel" data-t="un.cancel">やめる</button>
+        <label class="toggle"><input type="checkbox" id="u-sound"><span data-t="un.sound">開いたら音で知らせる</span></label>
+      </div>
+      <div class="mirror" id="u-mirror">
+        <video id="u-video" playsinline muted autoplay></video>
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="ring-bg" cx="100" cy="100" r="94"></circle>
+          <circle class="ring-fg" id="u-ring" cx="100" cy="100" r="94"></circle>
+        </svg>
+        <span class="mirror-seal" id="u-emoji" aria-hidden="true"></span>
+      </div>
+      <p class="stage-how" id="u-how"></p>
+      <p class="stage-status" id="u-status" role="status" aria-live="polite"></p>
+      <div class="loadbar" id="u-load" hidden><span id="u-load-fill"></span></div>
+      <p class="stage-note" id="u-load-note" data-t="un.loadingNote" hidden>初回だけ 7MB ほど読み込みます</p>
+      <div class="meter" id="u-meter" hidden>
+        <span class="meter-label" data-t="un.meter">えがお度</span>
+        <span class="meter-bar"><span id="u-meter-fill"></span></span>
+        <span class="meter-val" id="u-meter-val">0</span>
+      </div>
+      <div class="dots" id="u-dots" hidden></div>
+      <button type="button" class="link light bottom" id="u-trouble" data-t="un.trouble">うまくいかないとき</button>
+    </section>
+
+    <!-- ===== 手紙 ===== -->
+    <section class="view narrow" id="v-letter" hidden>
+      <div class="opening" id="l-opening" hidden aria-hidden="true"><div class="env-stage" id="l-env"></div></div>
+      <article class="paper" id="l-paper">
+        <p class="paper-to" id="l-to"></p>
+        <div class="paper-msg" id="l-msg"></div>
+        <p class="paper-from" id="l-from"></p>
+        <p class="paper-date" id="l-date"></p>
+      </article>
+
+      <section class="card report" id="l-report">
+        <h2 data-t="rep.title">開封レポート</h2>
+        <div class="report-main">
+          <span class="report-seal" id="r-emoji" aria-hidden="true"></span>
+          <div class="report-score" id="r-score-wrap">
+            <span class="report-label" data-t="rep.score">開封スマイル</span>
+            <span class="report-num"><b id="r-score">0</b><span data-t="rep.pts">点</span></span>
+          </div>
+        </div>
+        <p class="report-type" id="r-type"></p>
+        <p class="report-desc" id="r-desc"></p>
+        <p class="report-time" id="r-time"></p>
+        <button type="button" class="btn ghost small" id="r-share" data-t="rep.share">結果をシェア</button>
+      </section>
+
+      <section class="card snap" id="l-snap" hidden>
+        <h2 data-t="snap.title">開封の瞬間</h2>
+        <canvas id="snap-canvas" width="1080" height="1320"></canvas>
+        <p class="fine" data-t="snap.note">この写真は、あなたの端末の中だけにあります。</p>
+        <div class="actions">
+          <button type="button" class="btn ghost small" id="snap-save" data-t="snap.save">写真を保存</button>
+          <button type="button" class="btn small" id="snap-send" data-t="snap.send">送り主に見せる</button>
+        </div>
+      </section>
+
+      <div class="actions column cta">
+        <button type="button" class="btn wide" id="l-reply" data-t="let.reply">返事を書く</button>
+        <button type="button" class="btn ghost wide" id="l-mine" data-t="let.mine">わたしも誰かに書く</button>
+        <button type="button" class="link" id="l-about" data-t="let.about">えがお便って？</button>
+      </div>
+    </section>
+
+    <!-- ===== 開けなかった ===== -->
+    <section class="view narrow center" id="v-error" hidden>
+      <div class="error-mark" aria-hidden="true">✉️</div>
+      <h1 class="page-title" id="x-title"></h1>
+      <p class="lead" id="x-desc"></p>
+      <div class="actions column">
+        <button type="button" class="btn" id="x-write" data-t="home.cta">手紙を書く</button>
+        <button type="button" class="link" id="x-home" data-t="err.home">トップへ</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-t="foot.made">表情の読み取りに MediaPipe（Google）のモデルを使っています。</p>
+    <p><a href="https://github.com/lx00jp/test/tree/main/egao" target="_blank" rel="noopener" data-t="foot.code">ソースコード</a>　·　<a href="../">lx00jp</a>　·　&copy; 2026</p>
+  </footer>
+
+  <!-- カメラを使わずに開ける -->
+  <dialog class="sheet" id="alt">
+    <h2 data-t="alt.title">カメラを使わずに開ける</h2>
+    <p class="notice" id="alt-reason" hidden></p>
+    <div class="alt-option">
+      <h3 data-t="alt.photo">写真を撮って開ける</h3>
+      <p data-t="alt.photoD">表情の写真を 1 枚撮ると開きます。写真は端末の外に出ません。</p>
+      <label class="btn ghost wide" id="alt-photo-btn"><span data-t="alt.photo">写真を撮って開ける</span><input type="file" id="alt-file" accept="image/*" capture="user" hidden></label>
+      <p class="alt-status" id="alt-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="alt-option">
+      <h3 data-t="alt.hold">長押しで開ける</h3>
+      <p data-t="alt.holdD">下のボタンを 5 秒間、押しつづけてください。</p>
+      <button type="button" class="btn ghost wide hold" id="alt-hold"><span class="hold-fill" aria-hidden="true"></span><span class="hold-text" data-t="alt.holdBtn">押しつづける</span></button>
+    </div>
+    <button type="button" class="link" id="alt-close" data-t="alt.close">閉じる</button>
+  </dialog>
+
+  <!-- QR コード -->
+  <dialog class="sheet" id="qr">
+    <h2 data-t="qr.title">QR コード</h2>
+    <canvas id="qr-canvas" width="560" height="560"></canvas>
+    <p class="fine" id="qr-caption"></p>
+    <p class="fine" id="qr-note" data-t="qr.dense" hidden>文章が長いぶん、QR が細かくなっています。大きめに印刷してください。</p>
+    <div class="actions">
+      <button type="button" class="btn small" id="qr-save" data-t="qr.save">画像を保存</button>
+      <button type="button" class="link" id="qr-close" data-t="qr.close">閉じる</button>
+    </div>
+  </dialog>
+
+  <template id="tpl-envelope">
+    <div class="env">
+      <div class="env-back"></div>
+      <div class="env-letter"><i></i><i></i><i></i></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal"><span></span></div>
+    </div>
+  </template>
+
+  <canvas id="confetti" hidden aria-hidden="true"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">えがお便は JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。</p></noscript>
+</body>
+</html>

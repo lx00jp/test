@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>えがお便｜共有カード画像のもと</title>
+  <!--
+    SNS やチャットにリンクを貼ったときに出る画像（OGP）と、ホーム画面用アイコンの「もと」になるページ。
+    サイト本体と同じ style.css の封筒をそのまま使うので、本体のデザインを変えたら
+    tools/make-images.mjs を実行し直すだけで画像もそろう。サイト本体からは読み込まれない。
+
+    大事な文字は、中央の正方形（630×630）の中に置いてある。
+    アプリによっては横長の画像の真ん中だけを四角く切り抜いて表示するため。
+  -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=block">
+  <style>
+    body {
+      display: block;
+      min-height: 0;
+      padding: 24px;
+      background: #8d8580;
+    }
+
+    .share-card {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      margin: 0 0 24px;
+      overflow: hidden;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      background: var(--bg) radial-gradient(900px 520px at 50% -80px, #fffaf0, rgba(255, 250, 240, 0) 72%) no-repeat;
+      color: var(--ink);
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .share-card .env-stage {
+      --w: 290px;
+      padding: 0 0 34px;
+      transform: rotate(-3deg);
+    }
+
+    .share-card h1 {
+      margin: 0;
+      font-size: 78px;
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: 0.03em;
+    }
+
+    .share-card h1.one-line {
+      font-size: 70px;
+    }
+
+    .share-card[lang="en"] h1 {
+      font-size: 62px;
+      letter-spacing: 0.01em;
+    }
+
+    .share-card .sub {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .share-card .mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0 0;
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+    }
+
+    .share-card .mark i {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--wax);
+      box-shadow: 0 2px 4px rgba(120, 30, 15, 0.3);
+    }
+
+    /* 左右の余白に散らす紙ふぶき（位置は下のスクリプトで決める。毎回同じ並びになる） */
+    .share-card .bit {
+      position: absolute;
+      border-radius: 3px;
+    }
+
+    .share-card .bit.dot {
+      border-radius: 50%;
+    }
+
+    .tile {
+      width: 180px;
+      height: 180px;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+    }
+
+    .tile img {
+      width: 132px;
+      height: 132px;
+    }
+  </style>
+</head>
+<body>
+  <!-- img/og.png: サイトそのものを紹介するとき -->
+  <section class="share-card" id="og">
+    <div class="env-stage"><div class="env">
+      <div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div>
+      <div class="seal"><span>😊</span></div>
+    </div></div>
+    <h1>笑わないと、<br>読めない手紙。</h1>
+    <p class="mark"><i></i>えがお便</p>
+  </section>
+
+  <!-- img/og-letter.png: 手紙のリンクを受け取った人に出る -->
+  <section class="share-card" id="og-letter">
+    <div class="env-stage"><div class="env">
+      <div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div>
+      <div class="seal"><span>😊</span></div>
+    </div></div>
+    <h1 class="one-line">手紙が届いています</h1>
+    <p class="sub">あなたの表情が、鍵です。</p>
+    <p class="mark"><i></i>えがお便</p>
+  </section>
+
+  <!-- img/og-letter-en.png: 英語で書かれた手紙のリンクに出る -->
+  <section class="share-card" id="og-letter-en" lang="en">
+    <div class="env-stage"><div class="env">
+      <div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div>
+      <div class="seal"><span>😊</span></div>
+    </div></div>
+    <h1>You’ve got a letter</h1>
+    <p class="sub">Your expression is the key.</p>
+    <p class="mark"><i></i>Egao Mail</p>
+  </section>
+
+  <!-- img/apple-touch-icon.png: iPhone のホーム画面に置いたときのアイコン（角は iPhone 側が丸める） -->
+  <section class="tile" id="apple-touch-icon"><img src="../img/icon.svg" alt=""></section>
+
+  <script>
+    // 紙ふぶきを、カードの左右（中央の正方形の外）にだけ置く。
+    // 乱数は「種」を固定した自前のものを使う。Math.random だと、作り直すたびに絵が変わってしまう。
+    const COLORS = ["#cf3d28", "#ef6a52", "#e9b356", "#f4a7b9", "#6fa8dc", "#8fcfa8"];
+    document.querySelectorAll(".share-card").forEach((card, n) => {
+      let seed = 20260 + n * 7919;
+      const rand = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+      for (let i = 0; i < 34; i++) {
+        const bit = document.createElement("i");
+        const left = i % 2 === 0;
+        const size = 10 + rand() * 14;
+        bit.className = rand() < 0.4 ? "bit dot" : "bit";
+        bit.style.left = (left ? 40 + rand() * 180 : 980 + rand() * 180) - size / 2 + "px";
+        bit.style.top = 30 + rand() * 570 - size / 2 + "px";
+        bit.style.width = size + "px";
+        bit.style.height = (bit.className === "bit" ? size * (0.45 + rand() * 0.4) : size) + "px";
+        bit.style.background = COLORS[Math.floor(rand() * COLORS.length)];
+        bit.style.opacity = String(0.55 + rand() * 0.4);
+        bit.style.transform = `rotate(${Math.round(rand() * 180)}deg)`;
+        card.append(bit);
+      }
+    });
+  </script>
+</body>
+</html>

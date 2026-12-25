@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- えがお便の印: 赤い封ろうに、にっこり顔 -->
+  <defs>
+    <radialGradient id="wax" cx="35%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#ef6a52"/>
+      <stop offset="0.58" stop-color="#cf3d28"/>
+      <stop offset="1" stop-color="#a02a1b"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#wax)"/>
+  <circle cx="32" cy="32" r="25.5" fill="none" stroke="#fff" stroke-opacity="0.2" stroke-width="2"/>
+  <g fill="none" stroke="#fff4e2" stroke-width="4.2" stroke-linecap="round">
+    <path d="M18.5 28.5q5-7 10 0"/>
+    <path d="M35.5 28.5q5-7 10 0"/>
+    <path d="M19.5 37.5q12.5 13.5 25 0"/>
+  </g>
+</svg>

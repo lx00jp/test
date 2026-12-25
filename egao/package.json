@@ -1,0 +1,9 @@
+{
+  "name": "egao-bin",
+  "private": true,
+  "type": "module",
+  "description": "えがお便 — 笑わないと読めない手紙。依存パッケージなし・ビルドなし（この package.json はテスト実行のためだけにあります）",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
