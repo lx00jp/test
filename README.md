@@ -30,7 +30,7 @@ make -C c/ringbuffer test
 npm --prefix egao test
 ```
 
-C のテストは push のたびに GitHub Actions（gcc / clang）で実行されます。
+C のテストは push のたびに GitHub Actions（gcc / clang）で実行されます。えがお便のテストも同じく GitHub Actions（Node.js 22）で実行されます。
 
 ## 公開
 

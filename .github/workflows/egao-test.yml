@@ -1,0 +1,20 @@
+name: Egao tests
+
+on:
+  push:
+    paths: ["egao/**", ".github/workflows/egao-test.yml"]
+  pull_request:
+    paths: ["egao/**", ".github/workflows/egao-test.yml"]
+  workflow_dispatch:   # Actions タブから手動でも実行できる
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # 追加のパッケージは使っていないので、npm install は不要
+      - name: Run unit tests
+        run: npm --prefix egao test
